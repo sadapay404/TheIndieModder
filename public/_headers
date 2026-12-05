@@ -6,5 +6,5 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-*.png
+/*.png
   Cache-Control: public, max-age=604800
