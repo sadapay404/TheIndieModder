@@ -88,6 +88,16 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .navlinks a:hover::after{transform:scaleX(1)}
 @media(max-width:600px){.navlinks a:first-child{display:none}}
 
+.sound-btn{
+  display:inline-grid;place-items:center;width:26px;height:26px;margin-left:6px;
+  background:transparent;border:2px solid var(--line);cursor:pointer;padding:0;
+  color:var(--dim);transition:border-color .2s,color .2s,background .2s;
+  align-self:center;
+}
+.sound-btn:hover{border-color:var(--line-hi);color:var(--txt);background:#151b23}
+.sound-btn[aria-pressed="false"]{color:#4a5563}
+.sound-btn svg{width:13px;height:13px;fill:currentColor;display:block}
+
 /* ============ iso blocks ============ */
 .cube{
   --w:48px;--h:calc(var(--w) / 2);
@@ -232,6 +242,9 @@ h2{
 h2::before{content:"";width:8px;height:8px;background:var(--grn);flex:none;
   box-shadow:0 0 0 2px rgba(95,200,92,.2)}
 .sec-head p{margin:0;color:var(--dim);font-size:12.5px}
+.sec-head.stack{display:block}
+.sec-head.stack h2{display:flex}
+.sec-head.stack p{margin:6px 0 0 18px;font-size:11.5px}
 
 /* pack card */
 .pack{
@@ -293,7 +306,7 @@ kbd{
   background:radial-gradient(closest-side,var(--grn-glow),transparent);
   pointer-events:none;
 }
-.support p{color:var(--dim);font-size:13px;margin:0 0 20px;max-width:62ch;position:relative;z-index:1}
+.support p{color:var(--dim);font-size:13px;margin:0 0 20px;position:relative;z-index:1}
 .support .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;position:relative;z-index:1}
 .note{font-size:11px;color:#5f6b7a}
 
@@ -408,7 +421,7 @@ footer:hover .pix i{background:var(--grn)}
 .tip-meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 12px}
 .tip-meta span{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
   border:1px solid var(--line);padding:3px 8px}
-.tip-note{font-size:10.5px;color:#5f6b7a;max-width:46ch;line-height:1.8;margin:0}
+.tip-note{font-size:10.5px;color:#5f6b7a;max-width:64ch;line-height:1.9;margin:0;text-align:center}
 @media(max-width:480px){.addr-row{flex-direction:column}.btn.mini{padding:10px 16px}}
 
 /* toast */
@@ -432,8 +445,12 @@ footer:hover .pix i{background:var(--grn)}
     <a class="brand" href=""><span class="logo-mini" aria-hidden="true"></span>TheIndieModder</a>
     <div class="navlinks">
       <a href="#packs">Packs</a>
-      <a href="chainbreak/">ChainBreak</a>
+      <a href="#install">Installation</a>
       <a href="#support">Support</a>
+      <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle sound effects">
+        <svg class="on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.5v11L5 10H2zM11.4 5.1a4 4 0 0 1 0 5.8l-1-1a2.6 2.6 0 0 0 0-3.8z"/></svg>
+        <svg class="off" viewBox="0 0 16 16" aria-hidden="true" style="display:none"><path d="M2 6h3l4-3.5v11L5 10H2zM14.3 5.1 13.2 4 11.5 5.7 9.8 4 8.7 5.1 10.4 6.8 8.7 8.5l1.1 1.1 1.7-1.7 1.7 1.7 1.1-1.1-1.7-1.7z"/></svg>
+      </button>
     </div>
   </div>
 </nav>
@@ -509,8 +526,8 @@ footer:hover .pix i{background:var(--grn)}
 
 <section id="support">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Support</h2>
+    <div class="sec-head stack reveal">
+      <h2>Support Us</h2>
       <p>optional, always optional</p>
     </div>
 
@@ -521,7 +538,7 @@ footer:hover .pix i{background:var(--grn)}
         <button class="qr-hit reveal d2" id="qr-hit" type="button"
                 data-filename="usdt-bsc-0xb5c6e0ed.png"
                 aria-label="Scan or click to download the USDT wallet QR code">
-          <img src="qr-usdt-bsc.png" alt="USDT wallet QR code, BNB Smart Chain" width="190" height="190">
+          <img src="/qr-usdt-bsc.png" alt="USDT wallet QR code, BNB Smart Chain" width="190" height="190">
           <span class="hint">Click to save QR</span>
         </button>
 
@@ -540,8 +557,6 @@ footer:hover .pix i{background:var(--grn)}
 
         <p class="tip-note">Send <b>USDT on BNB Smart Chain (BEP-20)</b> only. Coins sent on another network — ERC-20, TRC-20, anything else — will not arrive and cannot be recovered. Click the code to save it, click the address to copy it.</p>
       </div>
-
-      <p class="note" style="margin:20px 0 0">No card button, and that's deliberate: card processors don't serve Pakistan, so a "Pay $3" button here would take your money and never reach me.</p>
     </div>
 
   </div>
@@ -645,6 +660,89 @@ footer:hover .pix i{background:var(--grn)}
     } else {
       fallback();
     }
+  }
+
+
+  /* ---------- Minecraft-ish UI sounds ----------
+     Synthesized with an oscillator. No audio files are shipped: the game's own
+     click samples are copyrighted, and any external audio would break the
+     zero-external-requests rule. This is a short pitched "wooden click". */
+  var sfx = (function () {
+    var ctx = null, enabled = null, KEY = 'sfx';
+    try { enabled = localStorage.getItem(KEY) !== 'off'; } catch (e) { enabled = true; }
+
+    function ensure() {
+      if (enabled === false) return null;
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        try { ctx = new AC(); } catch (e) { return null; }
+      }
+      if (ctx.state === 'suspended') { ctx.resume().catch(function () {}); }
+      return ctx;
+    }
+
+    /* one short pitched blip: fast attack, fast decay, low-passed so it reads
+       as a wooden "tick" rather than a beep */
+    function blip(freq, ms, gain, type) {
+      var c = ensure();
+      if (!c) return;
+      var t0 = c.currentTime;
+      var osc = c.createOscillator();
+      var amp = c.createGain();
+      var filt = c.createBiquadFilter();
+      filt.type = 'lowpass';
+      filt.frequency.value = 2600;
+      osc.type = type || 'square';
+      osc.frequency.setValueAtTime(freq, t0);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.55, t0 + ms / 1000);
+      amp.gain.setValueAtTime(0.0001, t0);
+      amp.gain.exponentialRampToValueAtTime(gain, t0 + 0.006);
+      amp.gain.exponentialRampToValueAtTime(0.0001, t0 + ms / 1000);
+      osc.connect(filt); filt.connect(amp); amp.connect(c.destination);
+      osc.start(t0); osc.stop(t0 + ms / 1000 + 0.02);
+    }
+
+    return {
+      click: function () { blip(880, 90, 0.16, 'square'); },        /* button / link */
+      block: function () { blip(660, 120, 0.18, 'triangle'); },      /* heavier action */
+      ok:    function () { blip(1180, 130, 0.14, 'square');
+                           setTimeout(function () { blip(1560, 110, 0.11, 'square'); }, 70); },
+      isOn:  function () { return enabled !== false; },
+      toggle: function () {
+        enabled = !(enabled !== false);
+        try { localStorage.setItem(KEY, enabled ? 'on' : 'off'); } catch (e) {}
+        return enabled;
+      }
+    };
+  })();
+
+  /* attach a sound to anything clickable, once, by delegation */
+  if (!reduce) {
+    document.addEventListener('click', function (ev) {
+      var el = ev.target.closest('a, button, .addr, .qr-hit, .pcard');
+      if (!el) return;
+      if (el.id === 'sound-toggle') return;
+      if (el.classList.contains('pcard') || el.closest('.qr-hit')) { sfx.block(); return; }
+      sfx.click();
+    }, true);
+  }
+
+  /* the on/off switch */
+  var soundBtn = document.getElementById('sound-toggle');
+  if (soundBtn) {
+    var paint = function (on) {
+      soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      soundBtn.setAttribute('title', on ? 'Sound on — click to mute' : 'Sound off — click to unmute');
+      soundBtn.querySelector('.on').style.display = on ? '' : 'none';
+      soundBtn.querySelector('.off').style.display = on ? 'none' : '';
+    };
+    paint(sfx.isOn());
+    soundBtn.addEventListener('click', function () {
+      var on = sfx.toggle();
+      paint(on);
+      if (on) sfx.click();
+    });
   }
 
   /* ---------- tip jar: address + QR ---------- */
