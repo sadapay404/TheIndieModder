@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChainBreak — TheIndieModder</title>
-<meta name="description" content="ChainBreak v1.2.0 for Minecraft 26.3 — break one ore or log and the whole vein or tree comes down with it. Free data pack, no mods, no loaders.">
+<meta name="description" content="ChainBreak v4.0.0 for Minecraft 26.3 — break one ore or log and the whole vein or tree comes down with it. Free data pack, no mods, no loaders.">
 <meta property="og:title" content="ChainBreak — TheIndieModder">
 <meta property="og:description" content="Break one ore or log and the whole vein or tree comes down with it. Free data pack for Minecraft 26.3.">
 <meta property="og:type" content="website">
@@ -31,6 +31,36 @@
   --grn-glow:rgba(95,200,92,.35);
   --gold:#f2c94c;
   --px:4px;
+  --panel-grad:#11161d;
+  --nav-bg:rgba(10,13,18,.88);
+  --grid-line:rgba(255,255,255,.022);
+  --card-glow:rgba(95,200,92,.08);
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --btn-txt:#08120a;
+  --code-bg:#0a0d12;
+}
+
+/* ============ light theme ============ */
+html[data-theme="light"]{
+  --bg:#f2f4ee;
+  --bg2:#e8ebe3;
+  --panel:#ffffff;
+  --panel-hi:#f7f9f4;
+  --line:#cdd4c4;
+  --line-hi:#aab5a0;
+  --txt:#1d2318;
+  --dim:#5c6b55;
+  --grn:#3f8f3c;
+  --grn-dk:#2c6529;
+  --grn-glow:rgba(63,143,60,.22);
+  --gold:#a8791a;
+  --panel-grad:#ffffff;
+  --nav-bg:rgba(242,244,238,.9);
+  --grid-line:rgba(0,0,0,.05);
+  --card-glow:rgba(63,143,60,.10);
+  --shadow:0 10px 30px rgba(40,50,35,.14);
+  --btn-txt:#ffffff;
+  --code-bg:#e8ebe3;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -49,8 +79,8 @@ body{
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background-image:
-    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+    linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
   background-size:32px 32px;
   mask-image:radial-gradient(ellipse 90% 70% at 50% 0,#000 25%,transparent 78%);
   -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0,#000 25%,transparent 78%);
@@ -60,7 +90,7 @@ body::before{
 /* ============ nav ============ */
 nav{
   position:sticky;top:0;z-index:60;
-  background:rgba(10,13,18,.88);
+  background:var(--nav-bg);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   border-bottom:2px solid var(--line);
 }
@@ -248,14 +278,14 @@ h2::before{content:"";width:8px;height:8px;background:var(--grn);flex:none;
 
 /* pack card */
 .pack{
-  background:linear-gradient(180deg,var(--panel),#11161d);
+  background:linear-gradient(180deg,var(--panel),var(--panel-grad));
   border:2px solid var(--line);
   padding:26px;position:relative;
   transition:border-color .25s ease,transform .25s ease,box-shadow .3s ease;
 }
 .pack::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(600px 200px at var(--mx,50%) var(--my,0%),rgba(95,200,92,.08),transparent 70%);
+  background:radial-gradient(600px 200px at var(--mx,50%) var(--my,0%),var(--card-glow),transparent 70%);
   opacity:0;transition:opacity .35s ease;
 }
 .pack:hover{border-color:var(--line-hi);transform:translateY(-3px);box-shadow:0 20px 40px -28px #000}
@@ -298,7 +328,7 @@ kbd{
 
 /* ============ support ============ */
 .support{
-  background:linear-gradient(180deg,var(--panel),#11161d);
+  background:linear-gradient(180deg,var(--panel),var(--panel-grad));
   border:2px solid var(--line);padding:26px;position:relative;overflow:hidden;
 }
 .support::before{
@@ -350,7 +380,7 @@ footer:hover .pix i{background:var(--grn)}
 .grid-packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .pcard{
   display:flex;flex-direction:column;gap:0;
-  background:linear-gradient(180deg,var(--panel),#11161d);
+  background:linear-gradient(180deg,var(--panel),var(--panel-grad));
   border:2px solid var(--line);padding:20px;text-decoration:none;color:inherit;
   position:relative;overflow:hidden;
   transition:border-color .25s ease,transform .25s ease,box-shadow .3s ease;
@@ -435,6 +465,22 @@ footer:hover .pix i{background:var(--grn)}
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ============ theme toggle ============ */
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;flex:none;cursor:pointer;
+  background:var(--panel);border:2px solid var(--line);color:var(--txt);
+  font-family:inherit;font-size:13px;line-height:1;padding:0;
+  box-shadow:3px 3px 0 var(--line);
+  transition:transform .12s steps(2),box-shadow .12s steps(2),border-color .12s;
+}
+.theme-toggle:hover{border-color:var(--grn);box-shadow:3px 3px 0 var(--grn-dk)}
+.theme-toggle:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--grn-dk)}
+.theme-toggle:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
+/* light-theme adjustments for the pixel art cubes so they don't glare */
+html[data-theme="light"] body::before{opacity:.9}
+html[data-theme="light"] .cube{box-shadow:0 6px 16px rgba(40,50,35,.18)}
+
 </style>
 </head>
 <body>
@@ -451,6 +497,7 @@ footer:hover .pix i{background:var(--grn)}
         <svg class="on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3.5v11L5 10H2zM11.4 5.1a4 4 0 0 1 0 5.8l-1-1a2.6 2.6 0 0 0 0-3.8z"/></svg>
         <svg class="off" viewBox="0 0 16 16" aria-hidden="true" style="display:none"><path d="M2 6h3l4-3.5v11L5 10H2zM14.3 5.1 13.2 4 11.5 5.7 9.8 4 8.7 5.1 10.4 6.8 8.7 8.5l1.1 1.1 1.7-1.7 1.7 1.7 1.1-1.1-1.7-1.7z"/></svg>
       </button>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">&#9728;</button>
     </div>
   </div>
 </nav>
@@ -458,13 +505,13 @@ footer:hover .pix i{background:var(--grn)}
 <header id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow reveal"><span class="dot"></span>v1.2.0 · Minecraft 26.3</span>
+      <span class="eyebrow reveal"><span class="dot"></span>v4.0.0 · Minecraft 26.3</span>
       <h1 class="reveal d1">Break one block.<br><span class="accent">The whole vein goes.</span></h1>
       <p class="lede reveal d2">Mine one ore or chop one log and everything connected to it comes down in the same swing. Hold sneak and it breaks exactly one block, like vanilla. That's the whole pack.</p>
       <div class="cta reveal d3">
         <a class="btn" href="https://stly.link/ChainBreak" target="_blank" rel="noopener noreferrer" data-ext="1">
           <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v7h-2zM3.6 8.4 8 12.8l4.4-4.4 1.4 1.4L8 15.6.2 9.8z"/></svg>
-          Download · 99 KB
+          Download · 33 KB
         </a>
         <a class="btn ghost" href="../">All packs</a>
       </div>
@@ -493,10 +540,10 @@ footer:hover .pix i{background:var(--grn)}
     <div class="facts">
       <div class="fact reveal"><span class="k">Drops</span><span class="v">Exactly what breaking it by hand gives — no bonus, no loss</span></div>
       <div class="fact reveal d1"><span class="k">Durability</span><span class="v">1 point per block; the tool stops at 0, it never snaps mid-chain</span></div>
-      <div class="fact reveal d2"><span class="k">XP</span><span class="v">Real values — diamond 3, coal 1, iron 0</span></div>
+      <div class="fact reveal d2"><span class="k">Coverage</span><span class="v">19 ores and all 12 wood types, every dimension</span></div>
       <div class="fact reveal d3"><span class="k">Chain scope</span><span class="v">One block type only — a vein never drags stone or dirt along</span></div>
       <div class="fact reveal"><span class="k">Cancel</span><span class="v">Hold sneak to break a single block, exactly like vanilla</span></div>
-      <div class="fact reveal d1"><span class="k">Limits</span><span class="v">Ores stop at 64 blocks, trees at 512 — no runaway loops</span></div>
+      <div class="fact reveal d1"><span class="k">Limits</span><span class="v">Configurable block limit, 500 by default — no runaway loops</span></div>
     </div>
   </div>
 </section>
@@ -510,9 +557,9 @@ footer:hover .pix i{background:var(--grn)}
     <ol class="steps">
       <li class="reveal"><b>Download the zip.</b> Don't unzip it — the game wants it as-is.</li>
       <li class="reveal d1"><b>Drop it in <kbd>datapacks/</kbd></b> — singleplayer is <kbd>saves/&lt;world&gt;/datapacks/</kbd>, a server is <kbd>&lt;server&gt;/world/datapacks/</kbd>.</li>
-      <li class="reveal d2"><b>Run <kbd>/reload</kbd></b> or rejoin. A short help window opens the first time you join a world.</li>
+      <li class="reveal d2"><b>Run <kbd>/reload</kbd></b> or rejoin. Settings live at <kbd>/function chainbreak:config</kbd>.</li>
     </ol>
-    <p class="note reveal d3" style="margin:16px 0 0">Built and tested on Minecraft 26.3 (pack format 121). Older versions will refuse to load it — that's the game being strict, not the pack breaking.</p>
+    <p class="note reveal d3" style="margin:16px 0 0">Built for Minecraft 26.3 (pack format 121). It changes no vanilla loot tables, so it will not fight other data packs.</p>
   </div>
 </section>
 
@@ -784,6 +831,38 @@ footer:hover .pix i{background:var(--grn)}
     });
   }
 })();
+
+  /* ---------- light / dark theme ---------- */
+  (function () {
+    var KEY = 'tim-theme';
+    var root = document.documentElement;
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    var theme = stored || (prefersLight ? 'light' : 'dark');
+    apply(theme);
+
+    function apply(t) {
+      if (t === 'light') root.setAttribute('data-theme', 'light');
+      else root.removeAttribute('data-theme');
+      var b = document.querySelectorAll('.theme-toggle');
+      for (var i = 0; i < b.length; i++) {
+        b[i].textContent = t === 'light' ? '\u263e' : '\u2600';
+        b[i].setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+        b[i].setAttribute('title', t === 'light' ? 'Dark theme' : 'Light theme');
+        b[i].setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+      }
+    }
+
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest && ev.target.closest('.theme-toggle');
+      if (!btn) return;
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      if (window.__timClick) window.__timClick();
+    });
+  })();
 
 </script>
 </body>
