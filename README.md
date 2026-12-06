@@ -7,8 +7,10 @@ no dependencies. Everything (pixel font, QR code, block art) is inlined.
 
 ```
 .github/workflows/deploy.yml   auto-deploys to Cloudflare Pages on every push
-public/index.html              the entire site
-public/_headers                security headers
+public/index.html              the catalogue page
+public/chainbreak/index.html   ChainBreak pack page
+public/timberaxe/index.html    TimberAxe pack page
+public/jumpench/index.html     JumpEnchant pack page
 ```
 
 ## Editing
